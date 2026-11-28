@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Видео жасашы</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --panel: #ffffff; --text: #1d2330; --muted: #6b7280;
+    --border: #e2e5ea; --accent: #2563eb; --accent-text: #ffffff; --danger: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111418; --panel: #1b1f25; --text: #e6e8eb; --muted: #9aa3ae;
+            --border: #2c323a; --accent: #4f8cff; --accent-text: #0b0d10; --danger: #f87171; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); }
+  header { padding: 14px 16px; border-bottom: 1px solid var(--border); background: var(--panel);
+           display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 18px; }
+  header p { margin: 0; color: var(--muted); font-size: 13px; }
+  main { display: grid; grid-template-columns: 360px 1fr; gap: 16px; padding: 16px; max-width: 1400px; margin: 0 auto; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  section { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  h2 { font-size: 14px; margin: 0 0 10px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+  .row > label { flex: 1 1 120px; }
+  input[type=text], input[type=number], select, textarea {
+    font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 8px; width: 100%; }
+  textarea { resize: vertical; min-height: 38px; }
+  input[type=color] { width: 100%; height: 34px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); }
+  .check { flex-direction: row; align-items: center; gap: 6px; color: var(--text); }
+  button { font: inherit; border: 1px solid var(--border); background: var(--bg); color: var(--text);
+           border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .drop { border: 2px dashed var(--border); border-radius: 10px; padding: 18px; text-align: center; color: var(--muted); cursor: pointer; }
+  .drop.over { border-color: var(--accent); color: var(--accent); }
+  .slides { display: flex; flex-direction: column; gap: 10px; }
+  .slide { display: grid; grid-template-columns: 84px 1fr; gap: 10px; border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
+  .slide.active { border-color: var(--accent); }
+  .thumb { width: 84px; height: 56px; border-radius: 4px; object-fit: cover; background: var(--bg); display: flex;
+           align-items: center; justify-content: center; font-size: 11px; color: var(--muted); overflow: hidden; }
+  .slide .tools { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+  .slide .tools button { padding: 3px 8px; font-size: 12px; }
+  .slide .tools .del { color: var(--danger); }
+  .stage { display: flex; justify-content: center; background: #000; border-radius: 8px; overflow: hidden; }
+  canvas { max-width: 100%; max-height: 70vh; display: block; }
+  .controls { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+  .controls input[type=range] { flex: 1 1 200px; }
+  .time { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; }
+  .progress { height: 8px; background: var(--bg); border-radius: 4px; overflow: hidden; margin-top: 10px; display: none; }
+  .progress > div { height: 100%; width: 0; background: var(--accent); }
+  .status { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .empty { color: var(--muted); font-size: 13px; text-align: center; padding: 8px; }
+  a.download { display: inline-block; margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🎬 Видео жасашы</h1>
+  <p>Суреттер, мәтін және музыкадан видео жасаңыз — бәрі браузерде, ешқандай жүктеусіз.</p>
+</header>
+
+<main>
+  <div class="col">
+    <section>
+      <h2>Слайдтар</h2>
+      <div class="drop" id="drop">Суреттерді осында сүйреңіз немесе <b>таңдау үшін басыңыз</b></div>
+      <input type="file" id="fileInput" accept="image/*" multiple hidden>
+      <div class="row" style="margin-top:10px">
+        <button id="addText">+ Мәтіндік слайд</button>
+      </div>
+      <div class="slides" id="slides" style="margin-top:12px"></div>
+    </section>
+
+    <section>
+      <h2>Баптаулар</h2>
+      <div class="row">
+        <label>Пішім
+          <select id="format">
+            <option value="1280x720">16:9 — YouTube (1280×720)</option>
+            <option value="1920x1080">16:9 — Full HD (1920×1080)</option>
+            <option value="1080x1920">9:16 — Reels / TikTok</option>
+            <option value="1080x1080">1:1 — Instagram</option>
+          </select>
+        </label>
+        <label>Өту эффектісі
+          <select id="transition">
+            <option value="fade">Біртіндеп (fade)</option>
+            <option value="slide">Жылжу (slide)</option>
+            <option value="zoom">Үлкею (zoom)</option>
+            <option value="none">Жоқ</option>
+          </select>
+        </label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label>Әр слайд (сек)
+          <input type="number" id="defaultDur" value="3" min="0.5" max="60" step="0.5">
+        </label>
+        <label>Өту ұзақтығы (сек)
+          <input type="number" id="transDur" value="0.8" min="0" max="3" step="0.1">
+        </label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label>Мәтін түсі <input type="color" id="textColor" value="#ffffff"></label>
+        <label>Фон түсі <input type="color" id="bgColor" value="#101820"></label>
+        <label>Мәтін орны
+          <select id="textPos">
+            <option value="bottom">Төменде</option>
+            <option value="center">Ортада</option>
+            <option value="top">Жоғарыда</option>
+          </select>
+        </label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="check"><input type="checkbox" id="kenburns" checked> Жай үлкею (Ken Burns)</label>
+        <label class="check"><input type="checkbox" id="textBg" checked> Мәтін астында көлеңке</label>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <label>Музыка (міндетті емес)
+          <input type="file" id="audioInput" accept="audio/*">
+        </label>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <label class="check"><input type="checkbox" id="fitAudio"> Слайдтарды музыка ұзақтығына сәйкестендіру</label>
+      </div>
+    </section>
+  </div>
+
+  <div class="col">
+    <section>
+      <h2>Алдын ала қарау</h2>
+      <div class="stage"><canvas id="canvas" width="1280" height="720"></canvas></div>
+      <div class="controls">
+        <button id="playBtn">▶ Ойнату</button>
+        <input type="range" id="seek" min="0" max="1000" value="0">
+        <span class="time" id="time">0:00 / 0:00</span>
+      </div>
+    </section>
+    <section>
+      <h2>Экспорт</h2>
+      <div class="row">
+        <button class="primary" id="exportBtn">⬇ Видеоны жасау</button>
+        <button id="cancelBtn" hidden>Тоқтату</button>
+      </div>
+      <div class="progress" id="progress"><div></div></div>
+      <div class="status" id="status">Видео нақты уақытта жазылады — жазу кезінде бұл бетті ашық ұстаңыз.</div>
+      <div id="result"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const canvas = $('canvas'), ctx = canvas.getContext('2d');
+  const slidesEl = $('slides');
+  let slides = [];        // {id, img, src, text, dur}
+  let nextId = 1;
+  let audio = null;       // {url, el, duration}
+  let playing = false, playStart = 0, playOffset = 0, rafId = 0;
+  let recording = null;
+
+  const settings = () => ({
+    transition: $('transition').value,
+    transDur: Math.max(0, +$('transDur').value || 0),
+    textColor: $('textColor').value,
+    bgColor: $('bgColor').value,
+    textPos: $('textPos').value,
+    kenburns: $('kenburns').checked,
+    textBg: $('textBg').checked,
+  });
+
+  // ---------- Timeline ----------
+  function durations() {
+    if (!slides.length) return [];
+    const base = slides.map(s => Math.max(0.5, +s.dur || 3));
+    if ($('fitAudio').checked && audio && audio.duration) {
+      const sum = base.reduce((a, b) => a + b, 0);
+      return base.map(d => d * audio.duration / sum);
+    }
+    return base;
+  }
+  const totalDuration = () => durations().reduce((a, b) => a + b, 0);
+
+  function locate(t) {
+    const ds = durations();
+    let acc = 0;
+    for (let i = 0; i < ds.length; i++) {
+      if (t < acc + ds[i] || i === ds.length - 1) return { i, local: t - acc, dur: ds[i] };
+      acc += ds[i];
+    }
+    return null;
+  }
+
+  // ---------- Rendering ----------
+  function drawSlide(slide, local, dur, opts) {
+    const W = canvas.width, H = canvas.height, s = settings();
+    ctx.save();
+    ctx.globalAlpha = opts.alpha ?? 1;
+    ctx.translate(opts.dx || 0, 0);
+    ctx.fillStyle = s.bgColor;
+    ctx.fillRect(0, 0, W, H);
+
+    if (slide.img) {
+      const img = slide.img;
+      let scale = Math.max(W / img.width, H / img.height);
+      let zoom = 1;
+      if (s.kenburns) zoom *= 1 + 0.08 * Math.min(1, Math.max(0, local / dur));
+      if (opts.zoom) zoom *= opts.zoom;
+      scale *= zoom;
+      const w = img.width * scale, h = img.height * scale;
+      const dir = slide.id % 2 ? 1 : -1;   // alternate pan direction
+      const pan = s.kenburns ? dir * (w - W) * 0.15 * (local / dur - 0.5) : 0;
+      ctx.drawImage(img, (W - w) / 2 + pan, (H - h) / 2, w, h);
+    }
+
+    if (slide.text && slide.text.trim()) drawText(slide.text.trim(), !slide.img, s, W, H);
+    ctx.restore();
+  }
+
+  function wrapLines(text, maxW) {
+    const out = [];
+    for (const para of text.split('\n')) {
+      let line = '';
+      for (const word of para.split(/\s+/)) {
+        const test = line ? line + ' ' + word : word;
+        if (ctx.measureText(test).width > maxW && line) { out.push(line); line = word; }
+        else line = test;
+      }
+      out.push(line);
+    }
+    return out;
+  }
+
+  function drawText(text, isTitle, s, W, H) {
+    const base = Math.min(W, H);
+    const size = Math.round(base * (isTitle ? 0.085 : 0.055));
+    ctx.font = `700 ${size}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const lines = wrapLines(text, W * 0.86);
+    const lh = size * 1.25, blockH = lines.length * lh;
+    const pos = isTitle ? 'center' : s.textPos;
+    const margin = H * 0.08;
+    let y0 = pos === 'top' ? margin : pos === 'bottom' ? H - margin - blockH : (H - blockH) / 2;
+
+    if (s.textBg && !isTitle) {
+      const pad = size * 0.5;
+      const maxLine = Math.max(...lines.map(l => ctx.measureText(l).width));
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      roundRect((W - maxLine) / 2 - pad, y0 - pad * 0.6, maxLine + pad * 2, blockH + pad * 1.2, size * 0.3);
+    }
+    ctx.fillStyle = s.textColor;
+    ctx.shadowColor = 'rgba(0,0,0,0.6)';
+    ctx.shadowBlur = size * 0.25;
+    lines.forEach((l, k) => ctx.fillText(l, W / 2, y0 + lh * (k + 0.5)));
+    ctx.shadowBlur = 0;
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.fill();
+  }
+
+  function render(t) {
+    const W = canvas.width, H = canvas.height, s = settings();
+    ctx.fillStyle = s.bgColor;
+    ctx.fillRect(0, 0, W, H);
+    if (!slides.length) {
+      ctx.fillStyle = '#8892a0';
+      ctx.font = `600 ${Math.round(Math.min(W, H) * 0.045)}px system-ui, sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('Сурет немесе мәтіндік слайд қосыңыз', W / 2, H / 2);
+      return;
+    }
+    const loc = locate(t);
+    const cur = slides[loc.i], next = slides[loc.i + 1];
+    const td = Math.min(s.transDur, loc.dur / 2);
+    const inTrans = next && s.transition !== 'none' && td > 0 && loc.local > loc.dur - td;
+
+    if (!inTrans) { drawSlide(cur, loc.local, loc.dur, {}); }
+    else {
+      const p = (loc.local - (loc.dur - td)) / td;          // 0..1
+      const e = p * p * (3 - 2 * p);                        // smoothstep
+      const nextDur = durations()[loc.i + 1];
+      if (s.transition === 'fade') {
+        drawSlide(cur, loc.local, loc.dur, {});
+        drawSlide(next, 0, nextDur, { alpha: e });
+      } else if (s.transition === 'slide') {
+        drawSlide(cur, loc.local, loc.dur, { dx: -e * W });
+        drawSlide(next, 0, nextDur, { dx: (1 - e) * W });
+      } else if (s.transition === 'zoom') {
+        drawSlide(cur, loc.local, loc.dur, { zoom: 1 + e * 0.4, alpha: 1 - e });
+        drawSlide(next, 0, nextDur, { zoom: 0.8 + 0.2 * e, alpha: e });
+      }
+    }
+    if (loc.i === slides.indexOf(cur)) highlight(loc.i);
+  }
+
+  let lastHi = -1;
+  function highlight(i) {
+    if (i === lastHi) return;
+    lastHi = i;
+    [...slidesEl.children].forEach((el, k) => el.classList.toggle('active', k === i));
+  }
+
+  // ---------- Slides UI ----------
+  function loadImage(file) {
+    return new Promise((res, rej) => {
+      const src = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => res({ img, src });
+      img.onerror = rej;
+      img.src = src;
+    });
+  }
+
+  async function addFiles(files) {
+    const list = [...files].filter(f => f.type.startsWith('image/'));
+    for (const f of list) {
+      try {
+        const { img, src } = await loadImage(f);
+        slides.push({ id: nextId++, img, src, text: '', dur: +$('defaultDur').value || 3 });
+      } catch { setStatus(`«${f.name}» ашылмады.`); }
+    }
+    renderList(); refresh();
+  }
+
+  function renderList() {
+    slidesEl.innerHTML = '';
+    lastHi = -1;
+    if (!slides.length) {
+      slidesEl.innerHTML = '<div class="empty">Әзірге слайд жоқ</div>';
+      return;
+    }
+    slides.forEach((s, i) => {
+      const el = document.createElement('div');
+      el.className = 'slide';
+      const thumb = s.img
+        ? `<img class="thumb" src="${s.src}" alt="">`
+        : `<div class="thumb">Мәтін</div>`;
+      el.innerHTML = `
+        ${thumb}
+        <div>
+          <textarea rows="2" placeholder="${s.img ? 'Жазу (міндетті емес)' : 'Тақырып мәтіні'}"></textarea>
+          <div class="row" style="margin-top:6px">
+            <label style="flex:0 0 110px">Ұзақтығы (сек)
+              <input type="number" min="0.5" max="60" step="0.5" value="${s.dur}">
+            </label>
+          </div>
+          <div class="tools">
+            <button data-a="up" ${i === 0 ? 'disabled' : ''}>↑</button>
+            <button data-a="down" ${i === slides.length - 1 ? 'disabled' : ''}>↓</button>
+            <button data-a="go">Көру</button>
+            <button data-a="del" class="del">Жою</button>
+          </div>
+        </div>`;
+      const ta = el.querySelector('textarea');
+      ta.value = s.text;
+      ta.addEventListener('input', () => { s.text = ta.value; refresh(); });
+      const dur = el.querySelector('input');
+      dur.addEventListener('input', () => { s.dur = Math.max(0.5, +dur.value || 3); refresh(); });
+      el.querySelector('.tools').addEventListener('click', e => {
+        const a = e.target.dataset.a;
+        if (!a) return;
+        if (a === 'up') [slides[i - 1], slides[i]] = [slides[i], slides[i - 1]];
+        if (a === 'down') [slides[i + 1], slides[i]] = [slides[i], slides[i + 1]];
+        if (a === 'del') { if (s.src) URL.revokeObjectURL(s.src); slides.splice(i, 1); }
+        if (a === 'go') {
+          const ds = durations();
+          seekTo(ds.slice(0, i).reduce((x, y) => x + y, 0) + 0.01);
+          return;
+        }
+        renderList(); refresh();
+      });
+      slidesEl.appendChild(el);
+    });
+  }
+
+  // ---------- Playback ----------
+  const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+  const currentTime = () => playing ? playOffset + (performance.now() - playStart) / 1000 : playOffset;
+
+  function updateTime(t) {
+    const total = totalDuration();
+    $('time').textContent = `${fmt(t)} / ${fmt(total)}`;
+    $('seek').value = total ? Math.round(t / total * 1000) : 0;
+  }
+
+  function refresh() {
+    const t = Math.min(currentTime(), Math.max(0, totalDuration() - 0.001));
+    if (!playing) { render(t); updateTime(t); }
+  }
+
+  function tick() {
+    const total = totalDuration();
+    let t = currentTime();
+    if (t >= total) { stop(); playOffset = 0; render(0); updateTime(0); return; }
+    render(t); updateTime(t);
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function play() {
+    if (!slides.length || recording) return;
+    if (playOffset >= totalDuration()) playOffset = 0;
+    playing = true; playStart = performance.now();
+    $('playBtn').textContent = '⏸ Кідірту';
+    if (audio) { audio.el.currentTime = playOffset; audio.el.play().catch(() => {}); }
+    tick();
+  }
+
+  function stop() {
+    if (playing) playOffset = currentTime();
+    playing = false;
+    cancelAnimationFrame(rafId);
+    $('playBtn').textContent = '▶ Ойнату';
+    if (audio) audio.el.pause();
+  }
+
+  function seekTo(t) {
+    const wasPlaying = playing;
+    stop();
+    playOffset = Math.max(0, Math.min(t, totalDuration()));
+    render(Math.min(playOffset, totalDuration() - 0.001)); updateTime(playOffset);
+    if (wasPlaying) play();
+  }
+
+  // ---------- Export ----------
+  function pickMime() {
+    const types = [
+      'video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4',
+      'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm',
+    ];
+    return types.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
+  }
+
+  function setStatus(msg) { $('status').textContent = msg; }
+
+  async function exportVideo() {
+    if (!slides.length) { setStatus('Алдымен кемінде бір слайд қосыңыз.'); return; }
+    if (!window.MediaRecorder || !canvas.captureStream) {
+      setStatus('Бұл браузер видео жазуды қолдамайды. Chrome, Edge немесе Firefox қолданыңыз.'); return;
+    }
+    stop();
+    const mime = pickMime();
+    const fps = 30;
+    const stream = canvas.captureStream(fps);
+
+    let audioCtx = null, audioEl = null;
+    if (audio) {
+      audioCtx = new AudioContext();
+      audioEl = new Audio(audio.url);
+      const src = audioCtx.createMediaElementSource(audioEl);
+      const dest = audioCtx.createMediaStreamDestination();
+      src.connect(dest);
+      src.connect(audioCtx.destination);
+      dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
+    }
+
+    const chunks = [];
+    const rec = new MediaRecorder(stream, { mimeType: mime || undefined, videoBitsPerSecond: 8_000_000 });
+    rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    const total = totalDuration();
+    let cancelled = false;
+
+    recording = { cancel: () => { cancelled = true; rec.state !== 'inactive' && rec.stop(); } };
+    $('exportBtn').disabled = true; $('playBtn').disabled = true;
+    $('cancelBtn').hidden = false;
+    $('progress').style.display = 'block';
+    $('result').innerHTML = '';
+    setStatus('Жазылуда… Бетті жаппаңыз және басқа қойындыға ауыспаңыз.');
+
+    const done = new Promise(res => rec.onstop = res);
+    render(0);
+    rec.start(250);
+    if (audioEl) { await audioCtx.resume(); audioEl.currentTime = 0; audioEl.play().catch(() => {}); }
+    const t0 = performance.now();
+
+    await new Promise(res => {
+      const step = () => {
+        if (cancelled) return res();
+        const t = (performance.now() - t0) / 1000;
+        if (t >= total) { render(total - 0.001); return res(); }
+        render(t); updateTime(t);
+        $('progress').firstElementChild.style.width = (t / total * 100).toFixed(1) + '%';
+        requestAnimationFrame(step);
+      };
+      step();
+    });
+
+    if (rec.state !== 'inactive') { await new Promise(r => setTimeout(r, 200)); rec.stop(); }
+    await done;
+    if (audioEl) audioEl.pause();
+    if (audioCtx) audioCtx.close();
+    stream.getTracks().forEach(t => t.stop());
+
+    recording = null;
+    $('exportBtn').disabled = false; $('playBtn').disabled = false;
+    $('cancelBtn').hidden = true;
+    $('progress').style.display = 'none';
+    $('progress').firstElementChild.style.width = '0';
+    playOffset = 0; render(0); updateTime(0);
+
+    if (cancelled) { setStatus('Жазу тоқтатылды.'); return; }
+    const type = (mime || 'video/webm').split(';')[0];
+    const ext = type === 'video/mp4' ? 'mp4' : 'webm';
+    const blob = new Blob(chunks, { type });
+    const url = URL.createObjectURL(blob);
+    const mb = (blob.size / 1048576).toFixed(1);
+    $('result').innerHTML = `
+      <video src="${url}" controls style="width:100%;max-height:50vh;margin-top:10px;border-radius:8px;background:#000"></video>
+      <a class="download" href="${url}" download="video.${ext}"><button class="primary">💾 Жүктеп алу (${ext.toUpperCase()}, ${mb} МБ)</button></a>`;
+    setStatus('Дайын! Видеоны көріп, жүктеп алыңыз.');
+  }
+
+  // ---------- Events ----------
+  const drop = $('drop');
+  drop.addEventListener('click', () => $('fileInput').click());
+  $('fileInput').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+  ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+
+  $('addText').addEventListener('click', () => {
+    slides.push({ id: nextId++, img: null, src: null, text: 'Жаңа тақырып', dur: +$('defaultDur').value || 3 });
+    renderList(); refresh();
+  });
+
+  $('format').addEventListener('change', () => {
+    const [w, h] = $('format').value.split('x').map(Number);
+    canvas.width = w; canvas.height = h; refresh();
+  });
+  ['transition', 'transDur', 'textColor', 'bgColor', 'textPos', 'kenburns', 'textBg', 'fitAudio']
+    .forEach(id => $(id).addEventListener('input', refresh));
+  $('defaultDur').addEventListener('change', () => {
+    const d = Math.max(0.5, +$('defaultDur').value || 3);
+    slides.forEach(s => s.dur = d);
+    renderList(); refresh();
+  });
+
+  $('audioInput').addEventListener('change', e => {
+    const f = e.target.files[0];
+    if (audio) { audio.el.pause(); URL.revokeObjectURL(audio.url); audio = null; }
+    if (!f) { refresh(); return; }
+    const url = URL.createObjectURL(f);
+    const el = new Audio(url);
+    el.addEventListener('loadedmetadata', () => {
+      audio = { url, el, duration: el.duration };
+      setStatus(`Музыка қосылды: ${f.name} (${fmt(el.duration)})`);
+      refresh();
+    });
+  });
+
+  $('playBtn').addEventListener('click', () => playing ? stop() : play());
+  $('seek').addEventListener('input', e => seekTo(e.target.value / 1000 * totalDuration()));
+  $('exportBtn').addEventListener('click', exportVideo);
+  $('cancelBtn').addEventListener('click', () => recording && recording.cancel());
+
+  renderList();
+  refresh();
+})();
+</script>
+</body>
+</html>
