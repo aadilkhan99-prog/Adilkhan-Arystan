@@ -10,9 +10,11 @@
     --border: #e2e5ea; --accent: #2563eb; --accent-text: #ffffff; --danger: #dc2626;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #111418; --panel: #1b1f25; --text: #e6e8eb; --muted: #9aa3ae;
-            --border: #2c323a; --accent: #4f8cff; --accent-text: #0b0d10; --danger: #f87171; }
+    :root:not([data-theme="light"]) { --bg: #111418; --panel: #1b1f25; --text: #e6e8eb; --muted: #9aa3ae;
+            --border: #2c323a; --accent: #4f8cff; --accent-text: #0b0d10; --danger: #f87171; color-scheme: dark; }
   }
+  :root[data-theme="dark"] { --bg: #111418; --panel: #1b1f25; --text: #e6e8eb; --muted: #9aa3ae;
+          --border: #2c323a; --accent: #4f8cff; --accent-text: #0b0d10; --danger: #f87171; color-scheme: dark; }
   * { box-sizing: border-box; }
   body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
          background: var(--bg); color: var(--text); }
@@ -519,10 +521,39 @@
     const blob = new Blob(chunks, { type });
     const url = URL.createObjectURL(blob);
     const mb = (blob.size / 1048576).toFixed(1);
+    const label = `💾 Жүктеп алу (${ext.toUpperCase()}, ${mb} МБ)`;
     $('result').innerHTML = `
-      <video src="${url}" controls style="width:100%;max-height:50vh;margin-top:10px;border-radius:8px;background:#000"></video>
-      <a class="download" href="${url}" download="video.${ext}"><button class="primary">💾 Жүктеп алу (${ext.toUpperCase()}, ${mb} МБ)</button></a>`;
+      <video src="${url}" controls playsinline style="width:100%;max-height:50vh;margin-top:10px;border-radius:8px;background:#000"></video>
+      <div style="margin-top:8px"><button class="primary" id="saveBtn">${label}</button></div>`;
+    $('saveBtn').addEventListener('click', () => saveVideo(blob, url, `video.${ext}`));
     setStatus('Дайын! Видеоны көріп, жүктеп алыңыз.');
+  }
+
+  // Inside claude.ai the page is sandboxed: files are saved through the
+  // "downloads" capability. Opened as a plain file, a normal link works.
+  let downloadsApi;
+  const getDownloads = () => downloadsApi ??= (window.claude?.use
+    ? window.claude.use('downloads').catch(() => null) : Promise.resolve(null));
+
+  async function saveVideo(blob, url, filename) {
+    const dl = await getDownloads();
+    if (!dl) {
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      return;
+    }
+    try {
+      await dl.save({ filename, data: blob });
+      setStatus('Видео сақталды.');
+    } catch (e) {
+      const msgs = {
+        declined: 'Сақтау тоқтатылды. Қайта басып көріңіз.',
+        rate_limited: 'Сәл күтіп, қайта басыңыз.',
+        host_unavailable: 'Бұл қосымшада файл сақталмайды. Сілтемені браузерде (Safari/Chrome) ашыңыз.',
+      };
+      setStatus(msgs[e?.code] || 'Видеоны сақтау мүмкін болмады. Сілтемені браузерде ашып көріңіз.');
+    }
   }
 
   // ---------- Events ----------
