@@ -1,0 +1,2 @@
+Remotion skills copied from https://github.com/remotion-dev/remotion (packages/skills/skills, commit 6a07b17). Remotion license: see REMOTION-LICENSE.md (free for individuals and companies up to 3 employees).
+Update: npx skills add remotion-dev/skills
