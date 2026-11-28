@@ -1,0 +1,2 @@
+HyperFrames skills copied from https://github.com/heygen-com/hyperframes (skills/, commit 4ea027e), Apache-2.0 — see HYPERFRAMES-LICENSE.
+Update: npx hyperframes skills update
