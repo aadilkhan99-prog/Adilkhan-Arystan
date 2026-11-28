@@ -1,0 +1,5 @@
+ghost-editor copied from https://github.com/kurbaitaev/ghost-editor (commit d71bdb6), MIT license (ghost-editor/LICENSE).
+docs/media (README GIFs, ~16 MB) left out.
+The skill expects to live at ~/.claude/skills/ghost-editor: before using it, run
+  mkdir -p ~/.claude/skills && ln -sfn "$PWD/.claude/skills/ghost-editor" ~/.claude/skills/ghost-editor
+then follow ghost-editor/docs/INSTALL.md (built for macOS on Apple silicon).
