@@ -1,0 +1,47 @@
+<template>
+  <style>
+  @font-face{font-family:'Track Sans';font-weight:900;font-style:normal;src:url('assets/fonts/montserrat-900-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Track Sans';font-weight:900;font-style:normal;src:url('assets/fonts/montserrat-900-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Track Sans';font-weight:900;font-style:normal;src:url('assets/fonts/montserrat-900-cyrillic-ext.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+@font-face{font-family:'Track Sans';font-weight:600;font-style:normal;src:url('assets/fonts/montserrat-600-latin.woff2') format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Track Sans';font-weight:600;font-style:normal;src:url('assets/fonts/montserrat-600-cyrillic.woff2') format('woff2');unicode-range:U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;}
+@font-face{font-family:'Track Sans';font-weight:600;font-style:normal;src:url('assets/fonts/montserrat-600-cyrillic-ext.woff2') format('woff2');unicode-range:U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;}
+
+  #root{position:absolute;inset:0;overflow:hidden;font-family:'Track Sans',sans-serif;
+  --track:#B83A1B; --track-dark:#9E2F14; --line:#FFFFFF; --ink:#FFFFFF;
+  --gold:#FFD21F; --wall:#F1EEE8; --wall-ink:#1E1E1E; --asphalt:#55585C;
+}
+  #root *{box-sizing:border-box;margin:0;padding:0}
+  
+  #slip-root{background-color:var(--asphalt);background-image:radial-gradient(rgba(0,0,0,.18) 1px,transparent 1.5px),radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.5px);background-size:6px 6px,9px 9px;background-position:0 0,2px 4px}
+  .s-say{position:absolute;left:150px;top:80px;font-weight:900;font-size:96px;color:var(--ink);letter-spacing:-.02em}
+  .s-num{position:absolute;right:150px;top:560px;font-weight:900;font-size:220px;color:var(--ink);opacity:.85;text-align:right}
+  .s-eq{position:absolute;right:150px;top:490px;font-weight:600;font-size:56px;color:var(--ink);text-align:right}
+  #slip-svg{position:absolute;left:0;top:0}
+
+  </style>
+  <div id="root" data-composition-id="slip" data-width="1920" data-height="1080">
+  <div id="slip-root" style="position:absolute;inset:0">
+
+    <div id="slip-say" class="s-say">Ал күн сайын 1% артқа кетсең</div>
+    <svg id="slip-svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+      <path id="slip-curve" d="M150.0,500.0 L166.2,513.0 L182.4,525.5 L198.6,537.5 L214.8,549.1 L231.0,560.3 L247.2,571.1 L263.4,581.5 L279.6,591.6 L295.8,601.2 L312.0,610.5 L328.2,619.5 L344.4,628.2 L360.6,636.5 L376.8,644.6 L393.0,652.4 L409.2,659.8 L425.4,667.0 L441.6,674.0 L457.8,680.7 L474.0,687.1 L490.2,693.4 L506.4,699.4 L522.6,705.2 L538.8,710.7 L555.0,716.1 L571.2,721.3 L587.4,726.3 L603.6,731.1 L619.8,735.8 L636.0,740.2 L652.2,744.5 L668.4,748.7 L684.6,752.7 L700.8,756.6 L717.0,760.3 L733.2,763.9 L749.4,767.4 L765.6,770.7 L781.8,773.9 L798.0,777.0 L814.2,780.0 L830.4,782.9 L846.6,785.7 L862.8,788.3 L879.0,790.9 L895.2,793.4 L911.4,795.8 L927.6,798.1 L943.8,800.3 L960.0,802.5 L976.2,804.6 L992.4,806.6 L1008.6,808.5 L1024.8,810.3 L1041.0,812.1 L1057.2,813.9 L1073.4,815.5 L1089.6,817.1 L1105.8,818.7 L1122.0,820.2 L1138.2,821.6 L1154.4,823.0 L1170.6,824.3 L1186.8,825.6 L1203.0,826.8 L1219.2,828.0 L1235.4,829.2 L1251.6,830.3 L1267.8,831.4 L1284.0,832.4 L1300.2,833.4 L1316.4,834.3 L1332.6,835.3 L1348.8,836.2 L1365.0,837.0 L1381.2,837.8 L1397.4,838.6 L1413.6,839.4 L1429.8,840.2 L1446.0,840.9 L1462.2,841.6 L1478.4,842.2 L1494.6,842.9 L1510.8,843.5 L1527.0,844.1 L1543.2,844.6 L1559.4,845.2 L1575.6,845.7 L1591.8,846.2 L1608.0,846.7 L1624.2,847.2 L1640.4,847.7 L1656.6,848.1 L1672.8,848.6 L1689.0,849.0 L1705.2,849.4 L1721.4,849.7 L1737.6,850.1 L1753.8,850.5 L1770.0,850.8" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="16" stroke-linecap="round"/>
+    </svg>
+    <div id="slip-eq" class="s-eq">0,99 × 365 күн</div>
+    <div id="slip-num" class="s-num">0,03</div>
+
+  </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    const c2 = document.querySelector("#slip-curve");
+    const l2 = c2.getTotalLength();
+    tl.fromTo("#slip-say",{x:-80,opacity:0},{x:0,opacity:1,duration:0.3,ease:'power3.out'},0.05);
+    tl.fromTo(c2,{strokeDasharray:l2,strokeDashoffset:l2},{strokeDashoffset:0,duration:1.4,ease:'power2.out'},0.3);
+    tl.fromTo("#slip-eq",{opacity:0},{opacity:1,duration:0.2},1.2);
+    tl.fromTo("#slip-num",{scale:1.22,opacity:0},{scale:1,opacity:1,duration:0.22,ease:'power4.out'},1.5);
+
+    window.__timelines["slip"] = tl;
+  </script>
+</template>
