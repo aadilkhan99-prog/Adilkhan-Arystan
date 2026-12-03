@@ -1,0 +1,62 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: T,Inter,60,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,0,2,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.65,T,,0,0,0,,{\an5\pos(670,424)\fnOswald Bold\b0\fs180\c&HFFFFFF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}Меняйся
+Dialogue: 0,0:00:00.50,0:00:01.65,T,,0,0,0,,{\an5\pos(788,532)\fnPacifico\b0\fs212\c&H00D4FF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}или
+Dialogue: 0,0:00:00.75,0:00:01.65,T,,0,0,0,,{\an5\pos(540,640)\fnUnbounded Black\b0\fs176\c&HFFFFFF&\fad(70,0)\fscx147\fscy125\t(0,140,\fscx118\fscy100)}сдохни
+Dialogue: 0,0:00:01.75,0:00:04.15,T,,0,0,0,,{\an5\pos(211,335)\fnPacifico\b0\fs359\c&H00D4FF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}а
+Dialogue: 0,0:00:02.00,0:00:04.15,T,,0,0,0,,{\an5\pos(302,340)\fnInter\b1\fs101\c&HFFFFFF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}я
+Dialogue: 0,0:00:02.25,0:00:04.15,T,,0,0,0,,{\an5\pos(540,437)\fnUnbounded Black\b0\fs116\c&HFFFFFF&\fad(70,0)\fscx147\fscy125\t(0,140,\fscx118\fscy100)}ненавижу
+Dialogue: 0,0:00:02.75,0:00:04.15,T,,0,0,0,,{\an5\pos(670,521)\fnInter Light\b0\fs94\c&HFFFFFF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}проигрывать
+Dialogue: 0,0:00:04.25,0:00:08.95,T,,0,0,0,,{\an5\pos(670,305)\fnUnbounded Black\b0\fs124\c&HFFFFFF&\fad(70,0)\fscx147\fscy125\t(0,140,\fscx118\fscy100)}ненавижу
+Dialogue: 0,0:00:05.50,0:00:08.95,T,,0,0,0,,{\an5\pos(367,394)\fnInter Light\b0\fs96\c&H00D4FF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}я
+Dialogue: 0,0:00:05.50,0:00:08.95,T,,0,0,0,,{\an5\pos(580,389)\fnOswald Bold\b0\fs145\c&HFFFFFF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}ненавижу
+Dialogue: 0,0:00:05.75,0:00:08.95,T,,0,0,0,,{\an5\pos(467,464)\fnPacifico\b0\fs201\c&HFFFFFF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}проигрывать
+Dialogue: 0,0:00:06.25,0:00:08.95,T,,0,0,0,,{\an5\pos(770,521)\fnUnbounded Black\b0\fs91\c&H00D4FF&\fad(70,0)\fscx147\fscy125\t(0,140,\fscx118\fscy100)}да же
+Dialogue: 0,0:00:06.50,0:00:08.95,T,,0,0,0,,{\an5\pos(778,575)\fnInter Light\b0\fs76\c&HFFFFFF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}сильнее
+Dialogue: 0,0:00:06.75,0:00:08.95,T,,0,0,0,,{\an5\pos(251,586)\fnInter\b1\fs123\c&HFFFFFF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}чем
+Dialogue: 0,0:00:07.00,0:00:08.95,T,,0,0,0,,{\an5\pos(500,594)\fnUnbounded Black\b0\fs98\c&HFFFFFF&\fad(70,0)\fscx147\fscy125\t(0,140,\fscx118\fscy100)}хочу
+Dialogue: 0,0:00:07.25,0:00:08.95,T,,0,0,0,,{\an5\pos(540,1268)\fnOswald Bold\b0\fs258\c&H00D4FF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}выиграть
+Dialogue: 0,0:00:08.00,0:00:08.95,T,,0,0,0,,{\an5\pos(540,1358)\fnPacifico\b0\fs182\c&HFFFFFF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}и
+Dialogue: 0,0:00:08.00,0:00:08.95,T,,0,0,0,,{\an5\pos(540,1439)\fnInter Light\b0\fs68\c&HFFFFFF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}В ЭТОМ
+Dialogue: 0,0:00:08.25,0:00:08.95,T,,0,0,0,,{\an5\pos(540,1512)\fnPacifico\b0\fs154\c&HFFFFFF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}разница
+Dialogue: 0,0:00:09.00,0:00:10.45,T,,0,0,0,,{\an5\pos(386,427)\fnUnbounded Black\b0\fs75\c&HFFFFFF&\fad(70,0)\fscx147\fscy125\t(0,140,\fscx118\fscy100)}только
+Dialogue: 0,0:00:09.25,0:00:10.45,T,,0,0,0,,{\an5\pos(540,505)\fnUnbounded Black\b0\fs104\c&H00D4FF&\fad(70,0)\fscx147\fscy125\t(0,140,\fscx118\fscy100)}и
+Dialogue: 0,0:00:09.25,0:00:10.45,T,,0,0,0,,{\an5\pos(675,594)\fnInter Light\b0\fs103\c&HFFFFFF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}СЛЫШНО
+Dialogue: 0,0:00:09.75,0:00:11.45,T,,0,0,0,,{\an5\pos(351,1363)\fnUnbounded Black\b0\fs104\c&H00D4FF&\fad(70,0)\fscx147\fscy125\t(0,140,\fscx118\fscy100)}ла..
+Dialogue: 0,0:00:10.00,0:00:11.45,T,,0,0,0,,{\an5\pos(594,1517)\fnPacifico\b0\fs239\c&H00D4FF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}ла..
+Dialogue: 0,0:00:10.25,0:00:11.45,T,,0,0,0,,{\an5\pos(869,1334)\fnPacifico\b0\fs150\c&H00D4FF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}ла..
+Dialogue: 0,0:00:10.50,0:00:11.45,T,,0,0,0,,{\an5\pos(391,564)\fnPacifico\b0\fs176\c&H00D4FF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}ла..
+Dialogue: 0,0:00:11.00,0:00:11.45,T,,0,0,0,,{\an5\pos(702,424)\fnUnbounded Black\b0\fs194\c&H00D4FF&\fad(70,0)\fscx147\fscy125\t(0,140,\fscx118\fscy100)}ЛА..
+Dialogue: 0,0:00:11.50,0:00:12.95,T,,0,0,0,,{\an5\pos(395,380)\fnUnbounded Black\b0\fs111\c&H00D4FF&\fad(70,0)\fscx147\fscy125\t(0,140,\fscx118\fscy100)}как
+Dialogue: 0,0:00:11.50,0:00:12.95,T,,0,0,0,,{\an5\pos(462,445)\fnUnbounded Black\b0\fs63\c&HFFFFFF&\fad(70,0)\fscx147\fscy125\t(0,140,\fscx118\fscy100)}будто
+Dialogue: 0,0:00:11.75,0:00:12.95,T,,0,0,0,,{\an5\pos(665,405)\fnPacifico\b0\fs207\c&HFFFFFF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}это
+Dialogue: 0,0:00:12.00,0:00:12.95,T,,0,0,0,,{\an5\pos(408,517)\fnPacifico\b0\fs168\c&HFFFFFF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}обычное
+Dialogue: 0,0:00:12.00,0:00:12.95,T,,0,0,0,,{\an5\pos(540,592)\fnOswald Bold\b0\fs192\c&HFFFFFF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}дело
+Dialogue: 0,0:00:13.25,0:00:13.95,T,,0,0,0,,{\an5\pos(312,507)\fnPacifico\b0\fs177\c&HFFFFFF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}это
+Dialogue: 0,0:00:13.25,0:00:13.95,T,,0,0,0,,{\an5\pos(538,585)\fnUnbounded Black\b0\fs146\c&H00D4FF&\fad(70,0)\fscx147\fscy125\t(0,140,\fscx118\fscy100)}не так
+Dialogue: 0,0:00:14.00,0:00:16.65,T,,0,0,0,,{\an5\pos(325,357)\fnInter Light\b0\fs81\c&HFFFFFF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}это
+Dialogue: 0,0:00:14.00,0:00:16.65,T,,0,0,0,,{\an5\pos(540,350)\fnOswald Bold\b0\fs149\c&H00D4FF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}процесс
+Dialogue: 0,0:00:14.50,0:00:16.65,T,,0,0,0,,{\an5\pos(297,1357)\fnInter Light\b0\fs77\c&HFFFFFF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}это
+Dialogue: 0,0:00:14.50,0:00:16.65,T,,0,0,0,,{\an5\pos(572,1357)\fnPacifico\b0\fs256\c&H00D4FF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}процесс
+Dialogue: 0,0:00:15.50,0:00:16.65,T,,0,0,0,,{\an5\pos(200,562)\fnInter Light\b0\fs63\c&HFFFFFF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}это
+Dialogue: 0,0:00:15.75,0:00:16.65,T,,0,0,0,,{\an5\pos(552,637)\fnUnbounded Black\b0\fs164\c&H00D4FF&\fad(70,0)\fscx147\fscy125\t(0,140,\fscx118\fscy100)}процесс
+Dialogue: 0,0:00:16.75,0:00:19.95,T,,0,0,0,,{\an5\pos(305,450)\fnPacifico\b0\fs246\c&H00D4FF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}я
+Dialogue: 0,0:00:17.00,0:00:19.95,T,,0,0,0,,{\an5\pos(630,442)\fnUnbounded Black\b0\fs140\c&HFFFFFF&\fad(70,0)\fscx147\fscy125\t(0,140,\fscx118\fscy100)}доведу
+Dialogue: 0,0:00:17.25,0:00:19.95,T,,0,0,0,,{\an5\pos(717,512)\fnCormorant Garamond Italic\b0\fs110\c&HFFFFFF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}это
+Dialogue: 0,0:00:17.50,0:00:19.95,T,,0,0,0,,{\an5\pos(665,572)\fnInter Light\b0\fs83\c&HFFFFFF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}дело
+Dialogue: 0,0:00:17.75,0:00:19.95,T,,0,0,0,,{\an5\pos(550,637)\fnPacifico\b0\fs169\c&H00D4FF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}до
+Dialogue: 0,0:00:17.75,0:00:19.95,T,,0,0,0,,{\an5\pos(540,1275)\fnUnbounded Black\b0\fs60\c&HFFFFFF&\fad(70,0)\fscx147\fscy125\t(0,140,\fscx118\fscy100)}конца
+Dialogue: 0,0:00:18.25,0:00:19.95,T,,0,0,0,,{\an5\pos(270,1342)\fnUnbounded Black\b0\fs150\c&HFFFFFF&\fad(70,0)\fscx147\fscy125\t(0,140,\fscx118\fscy100)}что
+Dialogue: 0,0:00:18.50,0:00:19.95,T,,0,0,0,,{\an5\pos(462,1372)\fnPacifico\b0\fs130\c&HFFFFFF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}бы
+Dialogue: 0,0:00:18.75,0:00:19.95,T,,0,0,0,,{\an5\pos(577,1380)\fnInter Light\b0\fs75\c&H00D4FF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}не
+Dialogue: 0,0:00:18.75,0:00:19.95,T,,0,0,0,,{\an5\pos(735,1435)\fnCormorant Garamond Italic\b0\fs107\c&HFFFFFF&\fad(70,0)\fscx125\fscy125\t(0,140,\fscx100\fscy100)}случилось
