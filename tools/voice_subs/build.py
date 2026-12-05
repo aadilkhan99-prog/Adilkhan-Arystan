@@ -28,7 +28,7 @@ for i,(pi,s,z,cx,cy,fl,push,wob,sp) in enumerate(shots):
     f.append("unsharp=5:5:0.35,setsar=1,fps=30")
     fc.append(f"[{pi}:v]"+",".join(f)+f"[c{i}]")
 n=len(shots)
-fc.append("".join(f"[c{i}]" for i in range(n))+f"concat=n={n}:v=1:a=0,eq=contrast=1.15:brightness=-0.08:saturation=0.8:gamma=0.92,colorbalance=bs=0.05:bm=0.03:rh=0.04,vignette=PI/4.5,noise=alls=3:allf=t[g]")
+fc.append("".join(f"[c{i}]" for i in range(n))+f"concat=n={n}:v=1:a=0,curves=all='0/0.04 0.15/0.24 0.4/0.48 0.7/0.74 1/0.96',eq=contrast=1.05:saturation=0.85,colorbalance=bs=0.04:bm=0.02:rh=0.03,vignette=angle=PI/3.2:x0=w/2:y0=h*0.48,noise=alls=3:allf=t[g]")
 fc.append("[4:v]fade=t=in:d=0.5:alpha=1[band];[g][band]overlay=0:(H-h)/2:shortest=1,ass=subs.ass:fontsdir=../fonts/use,fade=t=in:d=0.3,fade=t=out:st=19.7:d=0.5[v]")
 cmd=["ffmpeg","-v","error","-y"]+sum([["-i",p] for p in P],[])+["-f","lavfi","-i","color=black:s=1080x340:r=30:d=20.2,format=rgba,geq=r=0:g=0:b=0:a='120*pow(sin(PI*Y/H),1.6)'","-i","audio.m4a",
  "-filter_complex",";".join(fc),"-map","[v]","-map","5:a","-c:v","libx264","-preset","slow","-b:v","9M","-maxrate","12M","-bufsize","18M","-pix_fmt","yuv420p","-profile:v","high","-c:a","aac","-b:a","192k","-movflags","+faststart","-t","20.2",sys.argv[1]]
