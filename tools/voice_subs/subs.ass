@@ -1,0 +1,32 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: S,Unbounded Regular,44,&H00FFFFFF,&H00FFFFFF,&H00000000,&H99000000,0,0,0,0,100,100,0,0,1,0,2,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:01.00,S,,0,0,0,,{\pos(540,960)\blur0.5}Работаешь работаешь\N{\c&H3DB4F2&}работаешь
+Dialogue: 0,0:00:01.00,0:00:01.75,S,,0,0,0,,{\pos(540,960)\blur0.5}работаешь работаешь
+Dialogue: 0,0:00:02.20,0:00:03.00,S,,0,0,0,,{\pos(540,960)\blur0.5}Нет результата,
+Dialogue: 0,0:00:03.00,0:00:04.40,S,,0,0,0,,{\pos(540,960)\blur0.5}но я стал немного {\c&H3DB4F2&}лучше{\c&HFFFFFF&}.
+Dialogue: 0,0:00:04.70,0:00:05.45,S,,0,0,0,,{\pos(540,960)\blur0.5}Работаешь работаешь\N{\c&H3DB4F2&}работаешь
+Dialogue: 0,0:00:05.45,0:00:06.70,S,,0,0,0,,{\pos(540,960)\blur0.5}работаешь работаешь
+Dialogue: 0,0:00:07.00,0:00:07.20,S,,0,0,0,,{\pos(540,960)\blur0.5}{\c&H3DB4F2&}работаешь
+Dialogue: 0,0:00:07.20,0:00:07.70,S,,0,0,0,,{\pos(540,960)\blur0.5}работаешь
+Dialogue: 0,0:00:07.70,0:00:08.65,S,,0,0,0,,{\pos(540,960)\blur0.5}Нет результата,
+Dialogue: 0,0:00:08.65,0:00:09.95,S,,0,0,0,,{\pos(540,960)\blur0.5}но я стал немного {\c&H3DB4F2&}лучше{\c&HFFFFFF&}.
+Dialogue: 0,0:00:10.45,0:00:11.20,S,,0,0,0,,{\pos(540,960)\blur0.5}Работаешь работаешь\N{\c&H3DB4F2&}работаешь
+Dialogue: 0,0:00:11.20,0:00:11.95,S,,0,0,0,,{\pos(540,960)\blur0.5}работаешь работаешь
+Dialogue: 0,0:00:12.20,0:00:12.65,S,,0,0,0,,{\pos(540,960)\blur0.5}Нет результата,
+Dialogue: 0,0:00:12.65,0:00:13.45,S,,0,0,0,,{\pos(540,960)\blur0.5}но я стал немного {\c&H3DB4F2&}лучше{\c&HFFFFFF&}.
+Dialogue: 0,0:00:13.45,0:00:14.15,S,,0,0,0,,{\pos(540,960)\blur0.5}работаешь
+Dialogue: 0,0:00:15.00,0:00:16.15,S,,0,0,0,,{\pos(540,960)\blur0.5}Бум, все усилия {\c&H3DB4F2&}окупились{\c&HFFFFFF&}.
+Dialogue: 0,0:00:16.15,0:00:16.95,S,,0,0,0,,{\pos(540,960)\blur0.5}Всё окупилось
+Dialogue: 0,0:00:16.95,0:00:18.65,S,,0,0,0,,{\pos(540,960)\blur0.5}И это похоже на\N мгновенный {\c&H3DB4F2&}успех{\c&HFFFFFF&}.
+Dialogue: 0,0:00:18.95,0:00:19.45,S,,0,0,0,,{\pos(540,960)\blur0.5}Это типо,
+Dialogue: 0,0:00:19.45,0:00:19.95,S,,0,0,0,,{\pos(540,960)\blur0.5}да ладно.
