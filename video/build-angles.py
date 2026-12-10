@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Four virtual camera angles cut from one pull-up clip (punch-ins, mirror, tilt)."""
+"""Four virtual camera angles cut from the dips and pull-up clips (punch-ins, mirror, tilt)."""
 import os, subprocess
 
 SRC = "/root/.claude/uploads/dae306e7-8827-5cdc-9754-a4c9543cbc56/33b05cd6-copy_C9F37F56-50CB-4BD7-95FC-5DF425343B8B.mov"
-OUT = "/home/user/Adilkhan-Arystan/video/turnik-4-angles.mp4"
+OUT = "/home/user/Adilkhan-Arystan/video/brusya-turnik-angles.mp4"
+DIPS = "/root/.claude/uploads/dae306e7-8827-5cdc-9754-a4c9543cbc56/0cfb8013-copy_1876583B-9AE8-49B7-8541-A077C64705C1.mov"
 PREVIEW = "/home/user/Adilkhan-Arystan/video/turnik-4-angles-preview.jpg"
 W = "/tmp/claude-0/s/193587854520/scratchpad/angles"
 os.makedirs(W, exist_ok=True)
-FPS, DUR = 30, 29.5
+FPS = 30
 
 COLOR = "eq=contrast=1.08:saturation=0.92:gamma=1.05,colorbalance=rs=0.02:bs=-0.02:rh=0.02:bh=-0.03"
 
@@ -25,6 +26,20 @@ CUTS = [(0.0, "1-wide", False), (3.0, "2-medium", True), (6.0, "3-close", True),
         (16.0, "1-wide", True), (18.5, "4-side", False), (21.0, "3-close", True),
         (23.5, "2-medium", False), (26.0, "1-wide", False), (27.3, "3-close-end", True)]
 ANG["3-close-end"] = (1.85, 0.25, 0.40, False, 0)   # face as he walks up
+ANG.update({   # dips clip: subject at x≈0.59
+    "d1-wide":   (1.00, 0.50, 0.50, False, 0),
+    "d2-medium": (1.40, 0.59, 0.48, False, 0),
+    "d3-close":  (2.00, 0.59, 0.37, False, 0),
+    "d4-side":   (1.70, 0.59, 0.52, True,  -5),
+})
+# Combined timeline: (src, src_start, duration, angle, punch)
+SHOTS = [(DIPS, 15.0, 2.5, "d1-wide", False), (DIPS, 17.5, 2.5, "d2-medium", True),
+         (DIPS, 20.0, 2.0, "d3-close", True), (DIPS, 22.0, 2.9, "d4-side", False)]
+TURNIK_END = 29.5
+for i, (st, name, punch) in enumerate(CUTS):
+    nxt = CUTS[i + 1][0] if i + 1 < len(CUTS) else TURNIK_END
+    SHOTS.append((SRC, st, nxt - st, name, punch))
+DUR = sum(sh[2] for sh in SHOTS)
 
 def chain(name, punch):
     z, fx, fy, mir, tilt = ANG[name]
@@ -52,17 +67,16 @@ run(["ffmpeg", "-v", "error", "-y"] + sum([["-i", p] for p in pv], []) +
 
 # edit
 files = []
-frames = [round(c[0] * FPS) for c in CUTS] + [round(DUR * FPS)]
-for i, (s, name, punch) in enumerate(CUTS):
-    n = frames[i + 1] - frames[i]
-    fn = f"{W}/s{i:02d}.mp4"
-    run(["ffmpeg", "-v", "error", "-y", "-ss", str(s), "-i", SRC, "-vf", f"fps={FPS}," + chain(name, punch),
+t = 0.0
+for i, (src, s0, d, name, punch) in enumerate(SHOTS):
+    n = round((t + d) * FPS) - round(t * FPS); t += d
+    fn = f"{W}/c{i:02d}.mp4"
+    run(["ffmpeg", "-v", "error", "-y", "-ss", str(s0), "-i", src, "-vf", f"fps={FPS}," + chain(name, punch),
          "-frames:v", str(n), "-an", "-c:v", "libx264", "-crf", "15", "-preset", "fast", fn])
     files.append(fn)
-open(f"{W}/list.txt", "w").writelines(f"file '{p}'\n" for p in files)
-run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{W}/list.txt", "-i", SRC,
-     "-map", "0:v", "-map", "1:a", "-vf", f"fade=t=out:st={DUR-0.5}:d=0.5",
-     "-af", f"volume=12dB,alimiter=limit=0.89,afade=t=out:st={DUR-0.5}:d=0.5",
-     "-c:v", "libx264", "-crf", "20", "-maxrate", "8M", "-bufsize", "16M", "-preset", "slow",
-     "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-t", str(DUR), OUT])
-print("done")
+open(f"{W}/clist.txt", "w").writelines(f"file '{p}'\n" for p in files)
+run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{W}/clist.txt",
+     "-vf", f"fade=t=in:st=0:d=0.4,fade=t=out:st={DUR-0.5}:d=0.5", "-an",
+     "-c:v", "libx264", "-crf", "20", "-maxrate", "8M", "-bufsize", "16M", "-preset", "medium",
+     "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-t", str(DUR), OUT])
+print("done", DUR)
