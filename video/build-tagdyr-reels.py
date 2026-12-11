@@ -16,31 +16,39 @@ def run(cmd):
     subprocess.run(cmd, check=True)
 
 # ---------- captions: (start, end, text) from the reference subtitles ----------
+# Words: *word = yellow, !word = red, plain = white
 CAPS = [
-    (0.5, 1.95, "АҚЫЛДЫМЕН СӨЙЛЕССЕҢ"), (2.0, 3.45, "АСЫЛ СӨЗДІҢ ҚАЙМАҒЫН"), (3.5, 4.4, "АЙТАДЫ"),
-    (4.5, 5.95, "АҚЫМАҚПЕН СӨЙЛЕССЕҢ"), (6.0, 7.45, "МИҒА ҚОНБАЙТЫН ҚАЙДАҒЫНЫ"), (7.5, 8.9, "АЙТАДЫ, ДЕЙДІ"),
-    (9.0, 10.95, "ЕСЕК ОЛ БӘЙГЕГЕ"), (11.0, 11.95, "ҚАТЫСПАЙДЫ"), (12.0, 13.95, "БІРАҚ ЖАРЫСТА ЖЕҢІЛГЕН"),
-    (14.0, 15.45, "ТҰЛПАРҒА КҮЛЕДІ ЕКЕН"), (15.5, 16.2, "ДА"), (16.5, 17.45, "ДӘЛ СОЛ СЕКІЛДІ"),
-    (17.5, 18.9, "БӘРІМІЗ ӨМІРДЕ"), (19.0, 21.4, "ТАҒДЫР ДЕГЕН БӘЙГЕДЕМІЗ"), (22.0, 23.45, "АЛДЫМЫЗДА НЕ КЕДЕРГІ"),
-    (23.5, 24.45, "БАР ЕКЕНІН ЕШКІМ"), (24.5, 25.4, "БІЛМЕЙДІ"), (25.5, 26.45, "АЙТАДЫ ҒОЙ, ЖІГІТ"),
-    (26.5, 27.95, "7 РЕТ ҚҰЛАР"), (28.0, 29.95, "8 РЕТ ТҰРАР"), (30.0, 31.45, "ӘР ҚҰЛАУЫ САБАҚ"),
+    (0.5, 1.95, "*АҚЫЛДЫМЕН СӨЙЛЕССЕҢ"), (2.0, 3.45, "*АСЫЛ СӨЗДІҢ ҚАЙМАҒЫН"), (3.5, 4.4, "АЙТАДЫ"),
+    (4.5, 5.95, "!АҚЫМАҚПЕН СӨЙЛЕССЕҢ"), (6.0, 7.45, "МИҒА ҚОНБАЙТЫН *ҚАЙДАҒЫНЫ"), (7.5, 8.9, "АЙТАДЫ, ДЕЙДІ"),
+    (9.0, 10.95, "!ЕСЕК ОЛ *БӘЙГЕГЕ"), (11.0, 11.95, "!ҚАТЫСПАЙДЫ"), (12.0, 13.95, "БІРАҚ ЖАРЫСТА *ЖЕҢІЛГЕН"),
+    (14.0, 15.45, "*ТҰЛПАРҒА !КҮЛЕДІ ЕКЕН"), (15.5, 16.2, "ДА"), (16.5, 17.45, "ДӘЛ СОЛ СЕКІЛДІ"),
+    (17.5, 18.9, "*БӘРІМІЗ ӨМІРДЕ"), (19.0, 21.4, "*ТАҒДЫР ДЕГЕН БӘЙГЕДЕМІЗ"), (22.0, 23.45, "АЛДЫМЫЗДА НЕ !КЕДЕРГІ"),
+    (23.5, 24.45, "БАР ЕКЕНІН *ЕШКІМ"), (24.5, 25.4, "!БІЛМЕЙДІ"), (25.5, 26.45, "АЙТАДЫ ҒОЙ, *ЖІГІТ"),
+    (26.5, 27.95, "!7 !РЕТ ҚҰЛАР"), (28.0, 29.95, "*8 *РЕТ ТҰРАР"), (30.0, 31.45, "ӘР ҚҰЛАУЫ *САБАҚ"),
     (31.5, 32.95, "ӘР ТҮРІ ӨШЕНІС"), (33.0, 33.9, "ДЕЙДІ"), (34.0, 34.95, "СОЛ ҮШІН БІРЕУДІҢ"),
-    (35.0, 37.2, "ТАҒДЫРЫНА КҮЛМЕ, БАУЫРЫМ"),
+    (35.0, 37.2, "*ТАҒДЫРЫНА !КҮЛМЕ, БАУЫРЫМ"),
 ]
-FONT = ImageFont.truetype("/usr/share/fonts/truetype/freefont/FreeSerif.ttf", 84)
-SQUEEZE, CAP_Y = 0.80, 1230          # narrow serif look; above the Reels UI zone
+FONT = ImageFont.truetype("/usr/share/fonts/opentype/inter/InterDisplay-Black.otf", 74)
+CAP_Y = 1230                          # above the Reels UI zone
+COLORS = {"*": (255, 214, 10, 255), "!": (255, 45, 45, 255), "": (255, 255, 255, 255)}
 
 def caption_png(i, text):
-    tw = int(FONT.getlength(text)) + 40
-    img = Image.new("RGBA", (tw, 130), (0, 0, 0, 0))
+    words = [(w[0], w[1:]) if w[0] in "*!" else ("", w) for w in text.split()]
+    space = FONT.getlength(" ")
+    tw = int(sum(FONT.getlength(t) for _, t in words) + space * (len(words) - 1)) + 40
+    H = 120
+    img = Image.new("RGBA", (tw, H), (0, 0, 0, 0))
     sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    ImageDraw.Draw(sh).text((20, 14), text, font=FONT, fill=(0, 0, 0, 220))
-    sh = sh.filter(ImageFilter.GaussianBlur(7))
-    img.alpha_composite(sh)
-    ImageDraw.Draw(img).text((20, 10), text, font=FONT, fill=(255, 255, 255, 255))
-    img = img.resize((int(tw * SQUEEZE), 130), Image.LANCZOS)
-    if img.width > 1000:                                    # keep inside the frame
-        img = img.resize((1000, int(130 * 1000 / img.width)), Image.LANCZOS)
+    ds, d = ImageDraw.Draw(sh), ImageDraw.Draw(img)
+    x = 20
+    for c, t in words:
+        ds.text((x, 18), t, font=FONT, fill=(0, 0, 0, 230))
+        d.text((x, 12), t, font=FONT, fill=COLORS[c], stroke_width=3, stroke_fill=(0, 0, 0, 200))
+        x += FONT.getlength(t) + space
+    sh = sh.filter(ImageFilter.GaussianBlur(8))
+    sh.alpha_composite(img); img = sh
+    if img.width > 1020:                                    # keep inside the frame
+        img = img.resize((1020, int(H * 1020 / img.width)), Image.LANCZOS)
     p = f"{W}/cap/{i:02d}.png"; img.save(p); return p
 
 # ---------- shots: (cut_time, src, src_start, speed, z0, z1, fx, fy, flags) ----------
@@ -81,6 +89,8 @@ files = []
 for i, sh in enumerate(SHOTS):
     n = cuts[i + 1] - cuts[i]; D = n / FPS
     fn = f"{W}/seg/{i:02d}.mp4"
+    if os.path.exists(fn) and os.environ.get("REUSE_SEGMENTS"):   # captions-only rebuild
+        files.append(fn); continue
     if sh[1] is None:
         run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=black:s=1080x1920:r={FPS}",
              "-frames:v", str(n), "-c:v", "libx264", "-crf", "15", "-pix_fmt", "yuv420p", fn])
